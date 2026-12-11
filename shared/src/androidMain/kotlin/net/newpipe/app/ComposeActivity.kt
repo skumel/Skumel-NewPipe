@@ -12,6 +12,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
+import co.touchlab.kermit.Logger
 import kotlinx.serialization.json.Json
 import net.newpipe.Constants
 import net.newpipe.app.navigation.Destination
@@ -25,12 +26,20 @@ class ComposeActivity : ComponentActivity() {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
 
+        val startDestination = intent?.getStringExtra(Constants.INTENT_SCREEN_KEY)?.let { raw ->
+            runCatching { Json.decodeFromString<Destination>(raw) }
+                .onFailure { error ->
+                    Logger.w(
+                        messageString = "Failed to decode ComposeActivity start destination: $raw",
+                        throwable = error
+                    )
+                }.getOrNull()
+        } ?: Destination.About
+
         setContent {
             App(
                 // TODO: Change when everything is in compose and this is the primary activity
-                startDestination = Json.decodeFromString<Destination>(
-                    intent.getStringExtra(Constants.INTENT_SCREEN_KEY)!!
-                ),
+                startDestination = startDestination,
                 onCloseRequest = ::finish
             ) {
                 val view = LocalView.current

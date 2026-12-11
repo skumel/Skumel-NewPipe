@@ -25,6 +25,8 @@ import com.evernote.android.state.State;
 import com.jakewharton.rxbinding4.widget.RxTextView;
 import com.livefront.bridge.Bridge;
 
+import io.reactivex.rxjava3.disposables.Disposable;
+
 import org.schabi.newpipe.MainActivity;
 import org.schabi.newpipe.R;
 import org.schabi.newpipe.databinding.SettingsLayoutBinding;
@@ -75,6 +77,9 @@ public class SettingsActivity extends AppCompatActivity implements
 
     @Nullable
     private MenuItem menuSearchItem;
+
+    @Nullable
+    private Disposable searchTextDisposable;
 
     private View searchContainer;
     private EditText searchEditText;
@@ -189,6 +194,10 @@ public class SettingsActivity extends AppCompatActivity implements
 
     @Override
     protected void onDestroy() {
+        if (searchTextDisposable != null) {
+            searchTextDisposable.dispose();
+            searchTextDisposable = null;
+        }
         setMenuSearchItem(null);
         searchFragment = null;
         super.onDestroy();
@@ -209,7 +218,7 @@ public class SettingsActivity extends AppCompatActivity implements
 
         // Configure input field for search
         searchEditText = searchContainer.findViewById(R.id.toolbar_search_edit_text);
-        RxTextView.textChanges(searchEditText)
+        searchTextDisposable = RxTextView.textChanges(searchEditText)
                 // Wait some time after the last input before actually searching
                 .debounce(200, TimeUnit.MILLISECONDS)
                 .subscribe(v -> runOnUiThread(this::onSearchChanged));

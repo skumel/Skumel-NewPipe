@@ -23,6 +23,7 @@ object KioskTranslator {
             "recent" -> context.getString(R.string.recent)
             "live" -> context.getString(R.string.duration_live)
             "Featured" -> context.getString(R.string.featured)
+            "Categories" -> context.getString(R.string.categories)
             "Radio" -> context.getString(R.string.radio)
             "trending_gaming" -> context.getString(R.string.trending_gaming)
             "trending_music" -> context.getString(R.string.trending_music)
@@ -41,6 +42,7 @@ object KioskTranslator {
             "Most liked" -> R.drawable.ic_thumb_up
             "live" -> R.drawable.ic_live_tv
             "Featured" -> R.drawable.ic_stars
+            "Categories" -> R.drawable.ic_list
             "Radio" -> R.drawable.ic_radio
             "trending_gaming" -> R.drawable.ic_videogame_asset
             "trending_music" -> R.drawable.ic_music_note

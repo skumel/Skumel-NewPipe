@@ -430,6 +430,12 @@ public final class ThemeHelper {
             case "LightTheme.Bandcamp" -> R.style.LightTheme_Bandcamp;
             case "DarkTheme.Bandcamp" -> R.style.DarkTheme_Bandcamp;
             case "BlackTheme.Bandcamp" -> R.style.BlackTheme_Bandcamp;
+            case "LightTheme.Internet Archive" -> R.style.LightTheme_InternetArchive;
+            case "DarkTheme.Internet Archive" -> R.style.DarkTheme_InternetArchive;
+            case "BlackTheme.Internet Archive" -> R.style.BlackTheme_InternetArchive;
+            case "LightTheme.JW.org" -> R.style.LightTheme_JW_org;
+            case "DarkTheme.JW.org" -> R.style.DarkTheme_JW_org;
+            case "BlackTheme.JW.org" -> R.style.BlackTheme_JW_org;
             default -> baseTheme;
         };
     }

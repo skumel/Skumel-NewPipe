@@ -95,4 +95,42 @@
         <item name="colorAccent">@color/dark_bandcamp_accent_color</item>
     </style>
 
+    <!-- Internet Archive -->
+    <style name="LightTheme.InternetArchive" parent="LightTheme" tools:keep="@style/LightTheme_InternetArchive">
+        <item name="colorPrimary">@color/light_internet_archive_primary_color</item>
+        <item name="colorPrimaryDark">@color/light_internet_archive_primary_color</item>
+        <item name="colorAccent">@color/light_internet_archive_accent_color</item>
+    </style>
+
+    <style name="DarkTheme.InternetArchive" parent="DarkTheme" tools:keep="@style/DarkTheme_InternetArchive">
+        <item name="colorPrimary">@color/dark_internet_archive_primary_color</item>
+        <item name="colorPrimaryDark">@color/dark_internet_archive_primary_color</item>
+        <item name="colorAccent">@color/dark_internet_archive_accent_color</item>
+    </style>
+
+    <style name="BlackTheme.InternetArchive" parent="BlackTheme" tools:keep="@style/BlackTheme_InternetArchive">
+        <item name="colorPrimary">@color/dark_internet_archive_primary_color</item>
+        <item name="colorPrimaryDark">@color/dark_internet_archive_primary_color</item>
+        <item name="colorAccent">@color/dark_internet_archive_accent_color</item>
+    </style>
+
+    <!-- JW.org -->
+    <style name="LightTheme.JW.org" parent="LightTheme" tools:keep="@style/LightTheme_JW_org">
+        <item name="colorPrimary">@color/light_jw_org_primary_color</item>
+        <item name="colorPrimaryDark">@color/light_jw_org_primary_color</item>
+        <item name="colorAccent">@color/light_jw_org_accent_color</item>
+    </style>
+
+    <style name="DarkTheme.JW.org" parent="DarkTheme" tools:keep="@style/DarkTheme_JW_org">
+        <item name="colorPrimary">@color/dark_jw_org_primary_color</item>
+        <item name="colorPrimaryDark">@color/dark_jw_org_primary_color</item>
+        <item name="colorAccent">@color/dark_jw_org_accent_color</item>
+    </style>
+
+    <style name="BlackTheme.JW.org" parent="BlackTheme" tools:keep="@style/BlackTheme_JW_org">
+        <item name="colorPrimary">@color/dark_jw_org_primary_color</item>
+        <item name="colorPrimaryDark">@color/dark_jw_org_primary_color</item>
+        <item name="colorAccent">@color/dark_jw_org_accent_color</item>
+    </style>
+
 </resources>

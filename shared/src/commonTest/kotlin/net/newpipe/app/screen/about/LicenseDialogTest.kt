@@ -7,6 +7,7 @@ package net.newpipe.app.screen.about
 
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -46,5 +47,21 @@ class LicenseDialogTest {
             performClick()
             assertTrue(websiteActionClicked)
         }
+    }
+
+    @Test
+    fun testLicenseDialogHandlesMissingWebsiteAndUnknownSpdx() = runComposeUiTest {
+        val license = License(
+            name = "Custom Fork Dependency",
+            spdxID = "Custom-Unknown-SPDX",
+            website = null
+        )
+        setContent {
+            LicenseDialog(license = license)
+        }
+
+        onNodeWithText(license.name).assertIsDisplayed()
+        onNodeWithText(license.spdxID).assertIsDisplayed()
+        onNodeWithText(getString(Res.string.website_title)).assertIsNotEnabled()
     }
 }

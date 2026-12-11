@@ -47,12 +47,16 @@ fun LicenseDialog(
     onOpenWebsite: (website: String) -> Unit = {},
     onDismiss: () -> Unit = {}
 ) {
-    var licenseContent by remember { mutableStateOf<List<String>>(emptyList()) }
-    LaunchedEffect(key1 = Unit) {
-        licenseContent = Res.readBytes("files/LICENSES/${license.spdxID}.txt")
-            .decodeToString()
-            .lines()
+    var licenseContent by remember(license.spdxID) { mutableStateOf<List<String>>(emptyList()) }
+    LaunchedEffect(key1 = license.spdxID) {
+        licenseContent = runCatching {
+            Res.readBytes("files/LICENSES/${license.spdxID}.txt")
+                .decodeToString()
+                .lines()
+        }.getOrElse { listOf(license.spdxID) }
     }
+
+    val website = license.website?.takeIf { it.isNotBlank() }
 
     AlertDialog(
         modifier = modifier,
@@ -71,8 +75,8 @@ fun LicenseDialog(
         onDismissRequest = onDismiss,
         dismissButton = {
             TextButton(
-                onClick = { onOpenWebsite(license.website!!) },
-                enabled = !license.website.isNullOrBlank()
+                onClick = { website?.let(onOpenWebsite) },
+                enabled = website != null
             ) {
                 Text(text = stringResource(Res.string.website_title))
             }

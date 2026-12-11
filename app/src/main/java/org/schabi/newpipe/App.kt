@@ -24,6 +24,14 @@ import io.reactivex.rxjava3.plugins.RxJavaPlugins
 import java.io.IOException
 import java.io.InterruptedIOException
 import java.net.SocketException
+import net.newpipe.app.platform.BackupRestoreHost
+import net.newpipe.app.platform.ContentHost
+import net.newpipe.app.platform.DebugActions
+import net.newpipe.app.platform.DownloadStorageHost
+import net.newpipe.app.platform.HistoryActions
+import net.newpipe.app.platform.HostRegistry
+import net.newpipe.app.platform.NotificationHost
+import net.newpipe.app.platform.UpdateActions
 import org.acra.ACRA.init
 import org.acra.ACRA.isACRASenderServiceProcess
 import org.acra.config.CoreConfigurationBuilder
@@ -32,6 +40,13 @@ import org.schabi.newpipe.extractor.NewPipe
 import org.schabi.newpipe.extractor.downloader.Downloader
 import org.schabi.newpipe.extractor.services.youtube.extractors.YoutubeStreamExtractor
 import org.schabi.newpipe.ktx.hasAssignableCause
+import org.schabi.newpipe.settings.ComposeBackupRestoreHost
+import org.schabi.newpipe.settings.ComposeContentHost
+import org.schabi.newpipe.settings.ComposeDebugActions
+import org.schabi.newpipe.settings.ComposeDownloadStorage
+import org.schabi.newpipe.settings.ComposeHistoryActions
+import org.schabi.newpipe.settings.ComposeNotificationHost
+import org.schabi.newpipe.settings.ComposeUpdateActions
 import org.schabi.newpipe.settings.NewPipeSettings
 import org.schabi.newpipe.util.BridgeStateSaverInitializer
 import org.schabi.newpipe.util.Localization
@@ -108,6 +123,7 @@ open class App :
         initNotificationChannels()
 
         ServiceHelper.initServices(this)
+        registerComposeHosts()
 
         // Initialize image loader
         val prefs = PreferenceManager.getDefaultSharedPreferences(this)
@@ -210,7 +226,7 @@ open class App :
                     Thread
                         .currentThread()
                         .uncaughtExceptionHandler
-                        .uncaughtException(Thread.currentThread(), throwable)
+                        ?.uncaughtException(Thread.currentThread(), throwable)
                 }
             }
         )
@@ -278,6 +294,16 @@ open class App :
         val channels = listOf(mainChannel, appUpdateChannel, hashChannel, errorReportChannel, newStreamChannel)
 
         NotificationManagerCompat.from(this).createNotificationChannelsCompat(channels)
+    }
+
+    private fun registerComposeHosts() {
+        HostRegistry.register<BackupRestoreHost>(::ComposeBackupRestoreHost)
+        HostRegistry.register<ContentHost>(::ComposeContentHost)
+        HostRegistry.register<DebugActions>(::ComposeDebugActions)
+        HostRegistry.register<DownloadStorageHost>(::ComposeDownloadStorage)
+        HostRegistry.register<HistoryActions>(::ComposeHistoryActions)
+        HostRegistry.register<NotificationHost>(::ComposeNotificationHost)
+        HostRegistry.register<UpdateActions>(::ComposeUpdateActions)
     }
 
     protected open fun isDisposedRxExceptionsReported(): Boolean = false

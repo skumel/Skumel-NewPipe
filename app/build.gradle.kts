@@ -200,7 +200,7 @@ tasks.register<CheckDependenciesOrder>("checkDependenciesOrder") {
 
 afterEvaluate {
     tasks.named("preDebugBuild").configure {
-        if (!System.getProperties().containsKey("skipFormatKtlint")) {
+        if (System.getProperties().containsKey("formatKtlint")) {
             dependsOn("formatKtlint")
         }
         dependsOn("runCheckstyle", "runKtlint", "checkDependenciesOrder")

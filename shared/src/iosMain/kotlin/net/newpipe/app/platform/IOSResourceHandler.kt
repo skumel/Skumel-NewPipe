@@ -22,7 +22,11 @@ class IOSResourceHandler : ResourceHandler {
     override fun readResourceToString(path: String): String {
         val fileParts = path.substringBeforeLast('.')
         val fileExtension = path.substringAfterLast('.', "")
-        val filePath = NSBundle.mainBundle.pathForResource(fileParts, fileExtension)!!
-        return NSString.stringWithContentsOfFile(filePath, NSUTF8StringEncoding, null)!!
+        val filePath = requireNotNull(NSBundle.mainBundle.pathForResource(fileParts, fileExtension)) {
+            "Resource not found in main bundle: $path"
+        }
+        return requireNotNull(NSString.stringWithContentsOfFile(filePath, NSUTF8StringEncoding, null)) {
+            "Unable to read UTF-8 contents of bundle resource: $filePath"
+        }
     }
 }

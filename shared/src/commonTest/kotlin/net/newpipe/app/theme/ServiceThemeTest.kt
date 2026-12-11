@@ -49,4 +49,47 @@ class ServiceThemeTest {
             }
         )
     }
+
+    @Test
+    fun testUnknownServiceFallsBackToYouTube() = runComposeUiTest {
+        val settings = module {
+            single<Settings> {
+                MapSettings(KEY_STREAMING_SERVICE to "UnknownCustomService")
+            }
+        }
+
+        withKoin(
+            modules = listOf(settings),
+            content = {
+                assertEquals(Service.YOUTUBE, currentService())
+            }
+        )
+    }
+
+    @Test
+    fun testCustomServicesResolveByName() = runComposeUiTest {
+        val iaSettings = module {
+            single<Settings> {
+                MapSettings(KEY_STREAMING_SERVICE to "Internet Archive")
+            }
+        }
+        withKoin(
+            modules = listOf(iaSettings),
+            content = {
+                assertEquals(Service.INTERNET_ARCHIVE, currentService())
+            }
+        )
+
+        val jwSettings = module {
+            single<Settings> {
+                MapSettings(KEY_STREAMING_SERVICE to "JW.org")
+            }
+        }
+        withKoin(
+            modules = listOf(jwSettings),
+            content = {
+                assertEquals(Service.JW_ORG, currentService())
+            }
+        )
+    }
 }

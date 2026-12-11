@@ -35,4 +35,18 @@
     <color name="dark_bandcamp_primary_color">#1383a1</color>
     <color name="dark_bandcamp_accent_color">#FFFFFF</color>
 
+    <!-- Internet Archive -->
+    <color name="light_internet_archive_primary_color">#455a64</color>
+    <color name="light_internet_archive_accent_color">#000000</color>
+
+    <color name="dark_internet_archive_primary_color">#263238</color>
+    <color name="dark_internet_archive_accent_color">#FFFFFF</color>
+
+    <!-- JW.org -->
+    <color name="light_jw_org_primary_color">#4a6da7</color>
+    <color name="light_jw_org_accent_color">#000000</color>
+
+    <color name="dark_jw_org_primary_color">#35507d</color>
+    <color name="dark_jw_org_accent_color">#FFFFFF</color>
+
 </resources>

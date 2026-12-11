@@ -68,6 +68,26 @@ val bandCampDarkScheme = darkColorScheme(
     onPrimaryContainer = Color(0xFFFFFFFF)
 )
 
+val internetArchiveLightScheme = lightColorScheme(
+    primaryContainer = Color(0xFF455A64),
+    onPrimaryContainer = Color(0xFFFFFFFF)
+)
+
+val internetArchiveDarkScheme = darkColorScheme(
+    primaryContainer = Color(0xFF263238),
+    onPrimaryContainer = Color(0xFFFFFFFF)
+)
+
+val jwOrgLightScheme = lightColorScheme(
+    primaryContainer = Color(0xFF4A6DA7),
+    onPrimaryContainer = Color(0xFFFFFFFF)
+)
+
+val jwOrgDarkScheme = darkColorScheme(
+    primaryContainer = Color(0xFF35507D),
+    onPrimaryContainer = Color(0xFFFFFFFF)
+)
+
 /**
  * Supported services in the NewPipe app and minor information about them for UI decisions.
  * @property serviceId ID of the service as defined in NewPipeExtractor
@@ -112,6 +132,18 @@ enum class Service(
         serviceName = "Bandcamp",
         lightScheme = bandCampLightScheme,
         darkScheme = bandCampDarkScheme
+    ),
+    INTERNET_ARCHIVE(
+        serviceId = 5,
+        serviceName = "Internet Archive",
+        lightScheme = internetArchiveLightScheme,
+        darkScheme = internetArchiveDarkScheme
+    ),
+    JW_ORG(
+        serviceId = 6,
+        serviceName = "JW.org",
+        lightScheme = jwOrgLightScheme,
+        darkScheme = jwOrgDarkScheme
     )
 }
 
@@ -120,12 +152,13 @@ enum class Service(
  */
 @Composable
 fun currentService(settings: Settings = koinInject()): Service {
+    val selectedServiceName = settings.getString(
+        KEY_STREAMING_SERVICE,
+        Service.YOUTUBE.serviceName
+    )
     return Service.entries.find { service ->
-        service.serviceName == settings.getString(
-            KEY_STREAMING_SERVICE,
-            Service.YOUTUBE.serviceName
-        )
-    }!!
+        service.serviceName == selectedServiceName
+    } ?: Service.YOUTUBE
 }
 
 /**

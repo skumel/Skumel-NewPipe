@@ -31,6 +31,8 @@ object ServiceHelper {
             2 -> R.drawable.ic_placeholder_media_ccc
             3 -> R.drawable.ic_placeholder_peertube
             4 -> R.drawable.ic_placeholder_bandcamp
+            5 -> R.drawable.ic_placeholder_internet_archive
+            6 -> R.drawable.ic_placeholder_jw_org
             else -> R.drawable.ic_circle
         }
     }

@@ -14,7 +14,13 @@ import org.koin.core.annotation.Singleton
 class JVMResourceHandler : ResourceHandler {
 
     override fun readResourceToString(path: String): String {
-        return Thread.currentThread().contextClassLoader.getResourceAsStream(path)!!.use { stream ->
+        val resourceStream = requireNotNull(
+            Thread.currentThread().contextClassLoader?.getResourceAsStream(path)
+                ?: JVMResourceHandler::class.java.classLoader?.getResourceAsStream(path)
+        ) {
+            "Resource not found on classpath: $path"
+        }
+        return resourceStream.use { stream ->
             stream.bufferedReader().readText()
         }
     }
